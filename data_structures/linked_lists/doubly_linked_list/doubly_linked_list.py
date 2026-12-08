@@ -81,3 +81,60 @@ class DoublyLinkedList:
         current.prev = new_node
 
         self.size += 1
+
+    def removeFirst(self):
+        if self.head is None:
+            raise IndexError("Cannot remove from an empty list")
+
+        node_to_remove = self.head
+
+        if self.head.next is None:
+            self.head = self.tail = None
+        else:
+            self.head = self.head.next
+            self.head.prev = None
+            node_to_remove.next = None
+
+        self.size -= 1
+        return node_to_remove.element
+
+    def removeLast(self):
+        if self.tail is None:
+            raise IndexError("Cannot remove from an empty list!")
+
+        node_to_remove = self.tail
+
+        if self.head.next is None:
+            self.head = self.tail = None
+        else:
+            self.tail = self.tail.prev
+            self.tail.next = None
+            node_to_remove.prev = None
+
+        self.size -= 1
+        return node_to_remove.element
+
+    def removeAtPosition(self, position: int):
+        if position < 1 or position > self.size:
+            raise IndexError("Invalid position")
+
+        if position == 1:
+            return self.removeFirst()
+
+        if position == self.size:
+            return self.removeLast()
+
+        current = self.head
+        index = 1
+
+        while index != position:
+            index += 1
+            current = current.next
+
+        current.prev.next = current.next
+        current.next.prev = current.prev
+        current.prev = None
+        current.next = None
+
+        self.size -= 1
+        return current.element
