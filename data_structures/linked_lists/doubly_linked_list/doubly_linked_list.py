@@ -12,3 +12,72 @@ class DoublyLinkedList:
         self.head = None
         self.tail = None
         self.size: int = 0
+
+    def __len__(self):
+        # This is a helper method to show the total amount of element in the linked list
+        return self.size
+
+    def __str__(self):
+        # This is a helper method to print out all element in the linked list
+        if self.head is None:
+            return "Empty list"
+
+        result = ""
+        current = self.head
+        while current:
+            result += str(current.element)
+            if current.next:
+                result += "<->"
+            current = current.next
+
+        return result
+
+    def addFirst(self, element):
+        new_node = Node(element)
+        if self.head is None:
+            self.head = self.tail = new_node
+        else:
+            new_node.next = self.head
+            self.head.prev = new_node
+            self.head = new_node
+
+        self.size += 1
+
+    def addLast(self, element):
+        new_node = Node(element)
+        if self.head is None:
+            self.head = self.tail = new_node
+        else:
+            new_node.prev = self.tail
+            self.tail.next = new_node
+            self.tail = new_node
+
+        self.size += 1
+
+    def addAtPosition(self, position: int, element):
+        if position < 1 or position > self.size + 1:
+            raise IndexError("Position is invalid")
+
+        if position == 1:
+            self.addFirst(element)
+            return
+
+        if position == self.size + 1:
+            self.addLast(element)
+            return
+
+        new_node = Node(element)
+        current = self.head
+        index = 1
+
+        while index != position:
+            index += 1
+            current = current.next
+
+        prev_node = current.prev
+        prev_node.next = new_node
+        new_node.prev = prev_node
+        new_node.next = current
+        current.prev = new_node
+
+        self.size += 1
