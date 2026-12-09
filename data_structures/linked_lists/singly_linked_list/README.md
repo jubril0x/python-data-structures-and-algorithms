@@ -1,7 +1,4 @@
 # Singly Linked List in Python
-
-A clean, efficient implementation of a **Singly Linked List** built from scratch in Python.
-
 Unlike standard singly linked lists that only track the head pointer, this implementation maintains both **`head`** and **`tail`** pointers, enabling optimized **`O(1)` constant-time insertion** at the end of the list.
 
 ---
