@@ -78,3 +78,69 @@ class TestDoublyLinkedList(unittest.TestCase):
 
         with self.assertRaises(IndexError):
             self.dll.addAtPosition(2, 99)
+
+    def test_remove_first(self):
+        self.dll.addLast(10)
+        self.dll.addLast(20)
+
+        removed = self.dll.removeFirst()
+        self.assertEqual(removed, 10)
+        self.assertEqual(self.dll.head.element, 20)
+        self.assertIsNone(self.dll.head.prev)
+        self.assertEqual(len(self.dll), 1)
+
+        # Remove last remaining element
+        removed_last = self.dll.removeFirst()
+        self.assertEqual(removed_last, 20)
+        self.assertIsNone(self.dll.head)
+        self.assertIsNone(self.dll.tail)
+        self.assertEqual(len(self.dll), 0)
+
+    def test_remove_last(self):
+        self.dll.addLast(10)
+        self.dll.addLast(20)
+
+        removed = self.dll.removeLast()
+        self.assertEqual(removed, 20)
+        self.assertEqual(self.dll.tail.element, 10)
+        self.assertIsNone(self.dll.tail.next)
+        self.assertEqual(len(self.dll), 1)
+
+        # Remove last remaining element
+        removed_last = self.dll.removeLast()
+        self.assertEqual(removed_last, 10)
+        self.assertIsNone(self.dll.head)
+        self.assertIsNone(self.dll.tail)
+        self.assertEqual(len(self.dll), 0)
+
+    def test_remove_at_position(self):
+        self.dll.addLast(10)
+        self.dll.addLast(20)
+        self.dll.addLast(30)
+
+        # Remove middle element
+        removed = self.dll.removeAtPosition(2)
+        self.assertEqual(removed, 20)
+        self.assertEqual(str(self.dll), "10<->30")
+        self.assertEqual(self.dll.head.next, self.dll.tail)
+        self.assertEqual(self.dll.tail.prev, self.dll.head)
+        self.assertEqual(len(self.dll), 2)
+
+    def test_remove_from_empty_list(self):
+        with self.assertRaises(IndexError):
+            self.dll.removeFirst()
+
+        with self.assertRaises(IndexError):
+            self.dll.removeLast()
+
+    def test_remove_at_position_invalid(self):
+        self.dll.addLast(10)
+        with self.assertRaises(IndexError):
+            self.dll.removeAtPosition(0)
+
+        with self.assertRaises(IndexError):
+            self.dll.removeAtPosition(5)
+
+
+if __name__ == "__main__":
+    unittest.main()
