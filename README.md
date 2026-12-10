@@ -17,7 +17,7 @@ Implementing core data structures and algorithms from first principles in Python
 |---|---|:---:|:---:|:---:|:---:|
 | **Linked Lists** | Singly Linked List (Tail-Optimized) | Complete | Search: $O(n)$ \| Insert: $O(1)$ \| Delete: $O(n)$ | $O(n)$ | [View Spec](data_structures/linked_lists/singly_linked_list/README.md) |
 | | Doubly Linked List | Complete | Search: $O(n)$ \| Insert: $O(1)$ \| Delete: $O(1)$ | $O(n)$ | [View Spec](data_structures/linked_lists/doubly_linked_list/README.md) |
-| **Stacks & Queues** | Array-based / Linked Stack | Planned | Push: $O(1)$ \| Pop: $O(1)$ | $O(n)$ | *Planned* |
+| **Stacks & Queues** | Array-based / Linked Stack (LIFO) | Complete | Push: $O(1)$ \| Pop: $O(1)$ \| Peek: $O(1)$ | $O(n)$ | [View Spec](data_structures/stacks/README.md) |
 | | Queue (FIFO) | Planned | Enqueue: $O(1)$ \| Dequeue: $O(1)$ | $O(n)$ | *Planned* |
 | **Hash-based** | Hash Table (Separate Chaining) | Planned | Search: $O(1)$ \| Insert: $O(1)$ | $O(n)$ | *Planned* |
 | **Trees** | Binary Search Tree (BST) | Planned | Search: $O(\log n)$ \| Insert: $O(\log n)$ | $O(n)$ | *Planned* |
