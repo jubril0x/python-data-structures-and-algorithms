@@ -33,3 +33,32 @@ class LinkedQueue:
             current = current.next
 
         return "Front -> " + " -> ".join(elements)
+
+    def enqueue(self, element) -> None:
+        new_node = Node(element)
+        if self.is_empty():
+            self.front = self.rear = new_node
+        else:
+            self.rear.next = new_node
+            self.rear = new_node
+
+        self.size += 1
+
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("Cannot dequeue from an empty queue")
+
+        node_to_remove = self.front
+        self.front = self.front.next
+
+        if self.front is None:
+            self.rear = None
+
+        node_to_remove.next = None
+        self.size -= 1
+        return node_to_remove.element
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("Cannot peek into an empty queue")
+        return self.front.element
