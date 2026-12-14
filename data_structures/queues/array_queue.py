@@ -27,3 +27,37 @@ class ArrayQueue:
             elements.append(str(self._data[index]))
 
         return "Front -> " + " -> ".join(elements)
+
+    def enqueue(self, element) -> None:
+        if self._size == len(self._data):
+            self._resize(2 * len(self._data))
+
+        avail = (self._front + self._size) % len(self._data)
+        self._data[avail] = element
+        self._size += 1
+
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("Cannot dequeue from an empty queue")
+
+        element = self._data[self._front]
+        self._data[self._front] = None
+        self._front = (self._front + 1) % len(self._data)
+        self._size -= 1
+        return element
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("Cannot peek into an empty queue")
+        return self._data[self._front]
+
+    def _resize(self, capacity: int) -> None:
+        old_data = self._data
+        self._data = [None] * capacity
+        walk = self._front
+
+        for i in range(self._size):
+            self._data[i] = old_data[walk]
+            walk = (walk + 1) % len(old_data)
+
+        self._front = 0
