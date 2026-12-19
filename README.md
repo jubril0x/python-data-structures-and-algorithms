@@ -19,7 +19,7 @@ Implementing core data structures and algorithms from first principles in Python
 | | Doubly Linked List | Complete | Search: $O(n)$ \| Insert: $O(1)$ \| Delete: $O(1)$ | $O(n)$ | [View Spec](data_structures/linked_lists/doubly_linked_list/README.md) |
 | **Stacks & Queues** | Array-based / Linked Stack | Complete | Push: $O(1)$ \| Pop: $O(1)$ \| Peek: $O(1)$ | $O(n)$ | [View Spec](data_structures/stacks/README.md) |
 | | Array-based / Linked Queue (FIFO) | Complete | Enqueue: $O(1)$ \| Dequeue: $O(1)$ \| Peek: $O(1)$ | $O(n)$ | [View Spec](data_structures/queues/README.md) |
-| **Hash-based** | Hash Table (Separate Chaining) | Planned | Search: $O(1)$ \| Insert: $O(1)$ | $O(n)$ | *Planned* |
+| **Hash-based** | Hash Table (Separate Chaining) | Complete | Search: $O(1)$ \| Insert: $O(1)$ \| Delete: $O(1)$ | $O(n)$ | [View Spec](data_structures/hash_tables/README.md) |
 | **Trees** | Binary Search Tree (BST) | Planned | Search: $O(\log n)$ \| Insert: $O(\log n)$ | $O(n)$ | *Planned* |
 | **Graphs** | Adjacency List Graph | Planned | Traversal: $O(V + E)$ | $O(V + E)$ | *Planned* |
 ---
