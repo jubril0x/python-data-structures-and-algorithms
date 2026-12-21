@@ -1,6 +1,6 @@
 class TreeNode:
     """
-    Represents a single node in a Binary Search Tree.
+    Represents a single node in a Binary Search Tree(BST)
     """
     def __init__(self, key):
         self.key = key
@@ -11,7 +11,7 @@ class TreeNode:
 class BinarySearchTree:
     """
     A Binary Search Tree (BST) maintaining the ordering invariant:
-    all keys in node.left < node.key < all keys in node.right.
+    all keys in node.left < node.key < all keys in node.right
     """
     def __init__(self):
         self.root = None
@@ -59,7 +59,7 @@ class BinarySearchTree:
                     return
                 current = current.right
             else:
-                # Ignore duplicates to preserve strict left < node < right ordering
+                # Ignoring duplicates to preserve the strict left < node < right ordering
                 return
 
     def search(self, key):
@@ -78,12 +78,12 @@ class BinarySearchTree:
 
     def find_min(self):
         if self.is_empty():
-            raise ValueError("Cannot find minimum in an empty BST!")
+            raise ValueError("Cannot find minimum in an empty BST")
         return self._find_min_node(self.root).key
 
     def find_max(self):
         if self.is_empty():
-            raise ValueError("Cannot find maximum in an empty BST!")
+            raise ValueError("Cannot find maximum in an empty BST")
 
         current = self.root
         while current.right is not None:
